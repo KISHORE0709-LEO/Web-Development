@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background: url('https://source.unsplash.com/1600x900/?galaxy,space') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 20px cyan;
+    width: 400px;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+#timer {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: yellow;
+}
+
+#signal-box {
+    background: black;
+    padding: 10px;
+    border: 2px solid cyan;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#signal-bar {
+    width: 0%;
+    height: 15px;
+    background: red;
+    transition: width 1s;
+}
+
+#malfunction-alert {
+    background: red;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    background: cyan;
+    color: black;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: lime;
+    box-shadow: 0px 0px 10px lime;
+}
+
+#status-message {
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: cyan;
+}

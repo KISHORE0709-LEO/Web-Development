@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Mission Control</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?ixlib=rb-1.2.1&auto=format&fit=crop&w=1951&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* NEON HEADING */
+        h1 {
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 0 0 15px cyan, 0 0 30px blue;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 15px cyan, 0 0 30px blue;
+            }
+            to {
+                text-shadow: 0 0 25px cyan, 0 0 50px blue;
+            }
+        }
+
+        /* PANELS */
+        .dashboard, .status-panel, .battery-panel, .mission-log, .mission-timer {
+            background: rgba(0, 0, 50, 0.8);
+            padding: 15px;
+            margin: 15px auto;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 0 15px cyan;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid cyan;
+            padding: 8px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        th {
+            background: rgba(0, 255, 255, 0.3);
+        }
+
+        /* BATTERY */
+        .battery {
+            width: 80%;
+            height: 20px;
+            background: gray;
+            margin: auto;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 0 10px limegreen;
+        }
+
+        #battery-bar {
+            width: 85%;
+            height: 100%;
+            background: limegreen;
+            transition: width 0.5s ease;
+        }
+
+        /* BUTTON */
+        button {
+            background: cyan;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 15px cyan;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: limegreen;
+            box-shadow: 0 0 20px limegreen;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CYBER MISSION CONTROL</h1>
+
+    <div class="dashboard">
+        <h2>🚀 Rover Sensor Dashboard</h2>
+        <table>
+            <tr>
+                <th>Parameter</th>
+                <th>Reading</th>
+            </tr>
+            <tr>
+                <td>Temperature</td>
+                <td>-78°C</td>
+            </tr>
+            <tr>
+                <td>Oxygen Levels</td>
+                <td>0.15%</td>
+            </tr>
+            <tr>
+                <td>Energy</td>
+                <td>85%</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="status-panel">
+        <h2>📡 Mission Status</h2>
+        <p><strong>Status:</strong> Exploring the X-23 Crater</p>
+    </div>
+
+    <div class="battery-panel">
+        <h2>🔋 Battery Life</h2>
+        <div class="battery">
+            <div id="battery-bar"></div>
+        </div>
+        <p>Power Level: <span id="battery-text">85%</span></p>
+    </div>
+
+    <div class="mission-log">
+        <h2>📡 Communication Log</h2>
+        <p>Earth: Pathfinder-X, report your status.</p>
+        <p>Pathfinder-X: Systems nominal. Continuing exploration.</p>
+    </div>
+
+    <div class="mission-timer">
+        <h2>⏳ Mission Timer</h2>
+        <p id="timer">00:05:00</p>
+    </div>
+
+    <div class="mission-command">
+        <h2>🛰️ Final Mission Command</h2>
+        <button onclick="deployModule()">Deploy Science Module</button>
+    </div>
+
+    <script>
+        let time = 300; // 5 minutes
+        let battery = 85;
+
+        // MISSION TIMER FUNCTION
+        function startMissionTimer() {
+            setInterval(() => {
+                if (time > 0) {
+                    time--;
+                    let minutes = Math.floor(time / 60);
+                    let seconds = time % 60;
+                    document.getElementById('timer').innerText = 
+                        (minutes < 10 ? "0" + minutes : minutes) + ":" + 
+                        (seconds < 10 ? "0" + seconds : seconds);
+                }
+            }, 1000);
+        }
+
+        // DEPLOY MODULE FUNCTION
+        function deployModule() {
+            let statusPanel = document.querySelector(".status-panel");
+            statusPanel.innerHTML = "<h2>📡 Mission Status</h2><p><strong>Status:</strong> Science Module Deployed ✅</p>";
+            
+            // Battery drain effect
+            let batteryBar = document.getElementById('battery-bar');
+            let batteryText = document.getElementById('battery-text');
+            let interval = setInterval(() => {
+                if (battery > 10) {
+                    battery -= 5;
+                    batteryBar.style.width = battery + "%";
+                    batteryText.innerText = battery + "%";
+                } else {
+                    clearInterval(interval);
+                }
+            }, 1000);
+        }
+
+        startMissionTimer();
+    </script>
+</body>
+</html>

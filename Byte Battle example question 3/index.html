@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Mission Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>CYBER MISSION CONTROL</h1>
+
+    <div class="dashboard">
+        <h2>🚀 Rover Sensor Dashboard</h2>
+        <table>
+            <tr>
+                <th>Parameter</th>
+                <th>Reading</th>
+            </tr>
+            <tr>
+                <td>Temperature</td>
+                <td>-78°C</td>
+            </tr>
+            <tr>
+                <td>Oxygen Levels</td>
+                <td>0.15%</td>
+            </tr>
+            <tr>
+                <td>Energy</td>
+                <td>85%</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="status-panel">
+        <h2>📡 Mission Status</h2>
+        <p><strong>Status:</strong> Exploring the X-23 Crater</p>
+    </div>
+
+    <div class="battery-panel">
+        <h2>🔋 Battery Life</h2>
+        <div class="battery">
+            <div id="battery-bar"></div>
+        </div>
+        <p>Power Level: <span id="battery-text">85%</span></p>
+    </div>
+
+    <div class="mission-log">
+        <h2>📡 Communication Log</h2>
+        <p>Earth: Pathfinder-X, report your status.</p>
+        <p>Pathfinder-X: Systems nominal. Continuing exploration.</p>
+    </div>
+
+    <div class="mission-timer">
+        <h2>⏳ Mission Timer</h2>
+        <p id="timer">00:05:00</p>
+    </div>
+
+    <div class="mission-command">
+        <h2>🛰️ Final Mission Command</h2>
+        <button onclick="deployModule()">Deploy Science Module</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
